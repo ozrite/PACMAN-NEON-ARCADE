@@ -34,7 +34,7 @@ sips -Z 512 "$ICONSET/icon_512x512@2x.png" --out "$ICONSET/icon_256x256@2x.png" 
 cp "$ICONSET/icon_256x256@2x.png" "$ICONSET/icon_512x512.png"
 iconutil -c icns "$ICONSET" -o "$RESOURCES/AppIcon.icns"
 
-swiftc -O "$SOURCE_DIR/src/main.swift" -o "$MACOS/PacMan" -framework AppKit -framework WebKit
+swiftc -O -target "$(uname -m)-apple-macosx13.0" "$SOURCE_DIR/src/main.swift" -o "$MACOS/PacMan" -framework AppKit -framework WebKit
 chmod +x "$MACOS/PacMan"
 
 # Application signing cannot include editor/finder access-control xattrs.

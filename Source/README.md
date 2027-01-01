@@ -112,7 +112,7 @@ they are refreshed from the shared source by this build script.
 
 ## Build: Windows (native .exe with Electron)
 
-Requirements: a recent Node.js LTS installation. This optional wrapper uses Electron
+Requirements: Node.js 24 LTS. This optional wrapper uses Electron
 (not Swift). The actual game's rendering and runtime are Chromium.
 
 Run in `Source` on Windows, using Command Prompt or PowerShell:
@@ -123,10 +123,9 @@ npm start
 npm run build:windows
 ```
 
-`npm run setup` is a convenience script that runs
-`npm install --save-dev electron electron-builder`, downloading those compiler/
-runtime tools into the local `node_modules` directory. It needs internet only for
-installation. The resulting installer is in `Source/dist/`. Run the game afterward
+`npm run setup` runs `npm ci`, installing the exact Electron and electron-builder
+versions recorded in `package.json` and `package-lock.json` into the local
+`node_modules` directory. It needs internet only for installation. The resulting installer is in `Source/dist/`. Run the game afterward
 without an internet connection. The build includes the Game and Help menus.
 
 The Windows menu's About dialog describes unlimited levels and credits Asad Rashid.
@@ -134,7 +133,7 @@ The Electron wrapper uses an isolated renderer, not Node.js APIs inside the game
 
 ## Build: Linux (AppImage and .deb with Electron)
 
-Requirements: a recent Node.js LTS installation. On Linux, from `Source`:
+Requirements: Node.js 24 LTS. On Linux, from `Source`:
 
 ```sh
 npm run setup

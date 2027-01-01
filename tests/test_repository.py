@@ -24,7 +24,7 @@ class RepositoryTests(unittest.TestCase):
         self.assertIn("Permission is hereby granted, free of charge", license_text)
         self.assertIn('THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND', license_text)
         notice = self.read_file("NOTICE.md")
-        for required in ("unofficial", "Bandai Namco", "trademark", "MIT"):
+        for required in ("unofficial", "Bandai Namco", "trademark", "MIT", "visual assets"):
             with self.subTest(required=required):
                 self.assertIn(required, notice)
 
@@ -110,11 +110,26 @@ class RepositoryTests(unittest.TestCase):
             with self.subTest(relative=relative):
                 self.assertEqual(self.read_file(relative), shared)
 
+    def test_macos_build_has_explicit_minimum_target(self):
+        build_script = self.read_file("Source/build.sh")
+        self.assertIn('-target "$(uname -m)-apple-macosx13.0"', build_script)
+
+    def test_controls_only_show_hover_and_focus_styles_in_those_states(self):
+        source = self.read_file("Source/index.html")
+        self.assertIn("#muteBtn:hover, #helpBtn:hover", source)
+        self.assertIn("#muteBtn:focus-visible, #helpBtn:focus-visible", source)
+
     def test_electron_package_has_documented_build_commands(self):
         package = json.loads(self.read_file("Source/package.json"))
         self.assertEqual(package["version"], "1.0.0")
         self.assertEqual(package["main"], "electron/main.cjs")
         self.assertTrue((ROOT / "Source" / package["main"]).is_file())
+        self.assertEqual(package["scripts"]["setup"], "npm ci")
+        for dependency in ("electron", "electron-builder"):
+            with self.subTest(dependency=dependency):
+                self.assertRegex(package["devDependencies"][dependency], r"^\d+\.\d+\.\d+$")
+        lock = json.loads(self.read_file("Source/package-lock.json"))
+        self.assertEqual(lock["packages"][""]["devDependencies"], package["devDependencies"])
         for script in ("setup", "start", "build:windows", "build:linux"):
             with self.subTest(script=script):
                 self.assertIn(script, package["scripts"])

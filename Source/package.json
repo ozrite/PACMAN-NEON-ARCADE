@@ -5,10 +5,14 @@
   "description": "Pac-Man by Asad Rashid — unlimited arcade levels",
   "main": "electron/main.cjs",
   "scripts": {
-    "setup": "npm install --save-dev electron electron-builder",
+    "setup": "npm ci",
     "start": "electron .",
     "build:windows": "electron-builder --win nsis",
     "build:linux": "electron-builder --linux AppImage deb"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0"
   },
   "build": {
     "appId": "com.asad.pacman.desktop",

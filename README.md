@@ -73,7 +73,7 @@ Apple’s Command Line Tools for Swift are required for a source build; run `xco
 
 ### Windows
 
-Requires a recent **Node.js LTS**. Build on Windows in Command Prompt or PowerShell:
+Requires **Node.js 24 LTS**. Build on Windows in Command Prompt or PowerShell:
 
 ```bat
 cd Source
@@ -91,7 +91,7 @@ The generated installer is in **`Source/dist/`**. `npm run setup` downloads Elec
 
 ### Linux
 
-Requires a recent **Node.js LTS**. From the repository:
+Requires **Node.js 24 LTS**. From the repository:
 
 ```sh
 cd Source
