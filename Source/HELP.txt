@@ -1,0 +1,68 @@
+PAC-MAN BY ASAD RASHID
+======================
+Credits: Built by Asad Rashid.
+
+LEVELS
+------
+Unlimited levels. There is NO final level.
+Clear all 240 regular dots and 4 power pellets (244 total) to advance.
+Your score and lives carry into the next maze.
+
+Speed increases through Level 7, then is capped.
+Power-pellet frightened mode starts at 7.6 seconds and decreases each level.
+Its minimum duration is 3.2 seconds, reached at Level 11.
+
+CONTROLS
+--------
+Arrow keys / WASD  : Choose a direction (a turn is queued until a junction)
+P / Escape         : Pause / resume
+M                  : Mute / unmute
+H / F1             : Open / close the in-game Help screen
+Enter / Space      : Start / play again
+Command-N          : New game in the native macOS Game menu
+Command-Q          : Quit the native macOS app
+Command-Shift-?    : Native macOS Help menu
+
+On phones and tablets, swipe the board or use the on-screen D-pad.
+The center D-pad button pauses/resumes the game.
+The Help and Sound buttons in the top interface open help and control audio.
+
+On macOS, use the Pac-Man, Game and Help menus in the system menu bar.
+The Pac-Man > About Pac-Man menu shows credits.
+Windows/Linux builds use the Game and Help menus; F1 opens help.
+
+SCORING AND GAMEPLAY
+--------------------
+Dot                         10 points
+Power pellet                50 points
+Consecutive frightened ghosts 200, 400, 800, then 1,600 points
+Fruit                       Bonus points, appearing at 70 and 170 dots eaten
+One extra life              Every 10,000 points
+Starting lives              3
+
+Frightened (blue) ghosts can be eaten. Other ghosts cost you a life on contact.
+The flashing blue ghosts are about to become dangerous again.
+After being eaten, ghost eyes return to the house before the ghost respawns.
+Blinky directly follows Pac-Man. Pinky targets ahead of Pac-Man.
+Inky flanks using Blinky's position. Clyde alternates between chasing/retreating.
+High score and sound preferences are stored only on this device.
+
+CODE AND BUILDING
+-----------------
+Complete code and documentation: Source/.
+Detailed file-by-file and platform guide: Source/README.md.
+Shared HTML/JavaScript/CSS game: Source/index.html.
+macOS wrapper: Source/src/main.swift.
+Windows/Linux wrapper: Source/electron/main.cjs.
+Android host: Source/android/.
+iOS host: Source/ios/.
+
+Build the native macOS app from either this source directory or its parent:
+  ./build.sh
+
+Then launch:
+  open ../PacMan.app        (when run from Source/)
+  open PacMan.app           (when run from the project root)
+
+Windows/Linux/Android/iOS steps are in Source/README.md and in the generated
+menus/help of their platform wrappers.
