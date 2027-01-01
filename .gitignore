@@ -1,0 +1,46 @@
+# macOS / Finder
+.DS_Store
+._*
+
+# Native application and generated release artifacts
+PacMan.app/
+build/
+Source/build/
+Source/dist/
+dist/
+
+# Node / Electron
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Android / Gradle (keep local SDK paths and signing material private)
+.gradle/
+local.properties
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Xcode
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.ipa
+*.mobileprovision
+*.p12
+
+# Editors
+.vscode/
+.idea/
+
+# Local environment and agent working state
+.env
+.env.*
+!.env.example
+.superpowers/
+
+# Python validation cache
+__pycache__/
+*.py[cod]
